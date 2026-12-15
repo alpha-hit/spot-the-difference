@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moth &amp; Moonlight — The Twin Conservatories</title>
+<meta name="description" content="A spot-the-difference game: five hand-drawn twin scenes, 46 differences, a synced twin loupe, blink-compare, hints, streaks and stars.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="wing left"></span><span class="body-dot"></span><span class="wing right"></span></div>
+      <div>
+        <h1>Moth &amp; Moonlight</h1>
+        <p class="subtitle">The Twin Conservatories · a spot-the-difference hunt</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-how" class="chip" type="button">How to play</button>
+      <button id="btn-sound" class="chip" type="button" aria-pressed="true">Sound: on</button>
+      <button id="btn-restart" class="chip" type="button">Restart</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card scene-card">
+      <span class="hud-label">Scene</span>
+      <strong id="hud-scene">1 · The Moth Conservatory</strong>
+      <div id="scene-pips" aria-label="Scene progress"></div>
+    </div>
+    <div class="hud-card remain-card">
+      <span class="hud-label">Differences remaining</span>
+      <strong><span id="hud-remaining">7</span> <small>of <span id="hud-total">7</span> still hiding</small></strong>
+      <div class="progress-track"><div id="progress-fill"></div></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Time</span>
+      <strong id="hud-time">1:40</strong>
+      <div class="progress-track time-track"><div id="time-fill"></div></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <strong id="hud-score">0</strong>
+      <small id="hud-streak">streak ×1</small>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Hints</span>
+      <strong id="hud-hints">● ● ●</strong>
+      <small>−150 pts each</small>
+    </div>
+  </section>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-name" id="name-left">Left conservatory</span></figcaption>
+      <div class="canvas-shell" id="shell-left">
+        <canvas id="canvas-left" width="640" height="480" tabindex="0"
+          aria-label="Original picture. Use arrow keys to move the crosshair and Enter to mark a difference."></canvas>
+        <div class="loupe" id="loupe-left" aria-hidden="true"><canvas width="150" height="150"></canvas></div>
+      </div>
+    </figure>
+
+    <div id="divider" aria-hidden="true">
+      <div class="divider-moth">✦</div>
+      <div class="divider-line"></div>
+      <div class="divider-count"><span id="divider-found">0</span> found</div>
+      <div class="divider-line"></div>
+      <div class="divider-moth">✦</div>
+    </div>
+
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag alt">Twin</span><span class="panel-name" id="name-right">Right conservatory</span></figcaption>
+      <div class="canvas-shell" id="shell-right">
+        <canvas id="canvas-right" width="640" height="480" tabindex="0"
+          aria-label="Twin picture with differences. Use arrow keys to move the crosshair and Enter to mark a difference."></canvas>
+        <div class="loupe" id="loupe-right" aria-hidden="true"><canvas width="150" height="150"></canvas></div>
+      </div>
+    </figure>
+
+    <div id="overlay" class="hidden" role="dialog" aria-modal="false" aria-labelledby="overlay-title">
+      <div class="overlay-card">
+        <p class="overlay-kicker" id="overlay-kicker">Welcome, night gardener</p>
+        <h2 id="overlay-title">Two pictures. One is lying.</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-extra"></div>
+        <div class="overlay-buttons">
+          <button id="overlay-primary" class="big-btn" type="button">Begin the hunt</button>
+          <button id="overlay-secondary" class="ghost-btn hidden" type="button">Replay scene</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="controls">
+    <button id="btn-hint" class="action-btn" type="button">💡 Hint <small>(H)</small></button>
+    <button id="btn-blink" class="action-btn" type="button">👁 Hold to blink-compare <small>(hold Space)</small></button>
+    <button id="btn-loupe" class="action-btn toggle-on" type="button" aria-pressed="true">🔍 Twin loupe <small>(L)</small></button>
+    <p id="message" aria-live="polite">Click either picture where the twins disagree.</p>
+  </section>
+
+  <section id="found-log" aria-label="Differences found">
+    <h3>Field notes</h3>
+    <ul id="found-list"><li class="empty-note">Nothing circled yet — the moths are keeping secrets.</li></ul>
+  </section>
+
+  <footer>
+    <p>Five scenes · 46 differences · wrong clicks cost 5 seconds · streaks multiply points · finish fast for star bonuses.</p>
+    <p class="keys">Keys: arrows move crosshair · Enter marks · H hint · hold Space blink-compare · L loupe · M mute</p>
+  </footer>
+</div>
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
